@@ -3,7 +3,12 @@ const cors = require("cors");
 const app = express();
 const taskRoutes = require("./routes/taskRoutes");
 
-app.use(cors());
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+app.options("*", cors());
 app.use(express.json());
 
 // Routes
@@ -12,6 +17,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/tasks", taskRoutes);
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server berjalan pada port ${PORT}`);
